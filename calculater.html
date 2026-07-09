@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Queue Management System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      min-height: 100vh;
+      color: white;
+    }
+
+    .navbar {
+      padding: 20px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .navbar h2 {
+      font-size: 26px;
+    }
+
+    .navbar button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #00ff99;
+      color: #111;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: #e0e0e0;
+      font-size: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    .card h3 {
+      margin-bottom: 15px;
+      color: #00ffcc;
+    }
+
+    .card h1 {
+      font-size: 45px;
+    }
+
+    .main-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .panel {
+      background: white;
+      color: #222;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .panel h2 {
+      margin-bottom: 20px;
+      color: #1e3c72;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: scale(1.03);
+    }
+
+    .queue-list {
+      margin-top: 15px;
+    }
+
+    .queue-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px;
+      margin-bottom: 10px;
+      background: #f1f5ff;
+      border-radius: 12px;
+      border-left: 6px solid #0072ff;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #00c853;
+      color: white;
+      font-size: 13px;
+    }
+
+    @media(max-width: 768px) {
+      .main-box {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <h2>Smart Queue</h2>
+    <button>Admin Login</button>
+  </div>
+
+  <div class="container">
+
+    <div class="hero">
+      <h1>Queue Management System</h1>
+      <p>Generate token, view queue position and manage waiting time easily.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Current Token</h3>
+        <h1>A05</h1>
+      </div>
+
+      <div class="card">
+        <h3>Waiting Users</h3>
+        <h1>12</h1>
+      </div>
+
+      <div class="card">
+        <h3>Average Time</h3>
+        <h1>10m</h1>
+      </div>
+
+      <div class="card">
+        <h3>Your Position</h3>
+        <h1>06</h1>
+      </div>
+    </div>
+
+    <div class="main-box">
+
+      <div class="panel">
+        <h2>Generate Token</h2>
+
+        <input type="text" placeholder="Enter your name">
+        <input type="text" placeholder="Enter mobile number">
+
+        <select>
+          <option>Select Service</option>
+          <option>Doctor Consultation</option>
+          <option>Bank Service</option>
+          <option>Government Office</option>
+        </select>
+
+        <button class="btn">Generate Token</button>
+      </div>
+
+      <div class="panel">
+        <h2>Queue List</h2>
+
+        <div class="queue-list">
+          <div class="queue-item">
+            <span>Token A01 - Ahmed</span>
+            <span class="status">Serving</span>
+          </div>
+
+          <div class="queue-item">
+            <span>Token A02 - Kumar</span>
+            <span class="status">Waiting</span>
+          </div>
+
+          <div class="queue-item">
+            <span>Token A03 - Fathima</span>
+            <span class="status">Waiting</span>
+          </div>
+
+          <div class="queue-item">
+            <span>Token A04 - Nimal</span>
+            <span class="status">Waiting</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html> 

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Colour Flipper</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      transition: 0.4s;
+    }
+
+    .box {
+      text-align: center;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #colorCode {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff4757;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 30px;
+      background: #1e90ff;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3742fa;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>Colour Flipper</h1>
+    <p>Background Colour:</p>
+    <p id="colorCode">#FFFFFF</p>
+    <button onclick="changeColor()">Change Colour</button>
+  </div>
+
+  <script>
+    function changeColor() {
+      let letters = "0123456789ABCDEF";
+      let color = "#";
+
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+
+      document.body.style.background = color;
+      document.getElementById("colorCode").innerText = color;
+    }
+  </script>
+
+</body>
+</html>
